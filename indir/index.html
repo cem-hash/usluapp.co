@@ -24,9 +24,6 @@ h1 { font-size: 26px; font-weight: 600; line-height: 1.25; margin: 22px 0 0; max
 .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.45; margin-bottom: 14px; }
 .steps b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #151515; color: #FFE3A2; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
 .dots { display: inline-block; background: #F5F5F5; border-radius: 8px; padding: 0 8px; font-weight: 600; letter-spacing: 2px; }
-.btn { display: block; width: 100%; max-width: 340px; margin-top: 18px; padding: 17px; border-radius: 999px; background: #151515; color: #fff; text-decoration: none; font-size: 17px; font-weight: 600; }
-.btn.light { background: #F5F5F5; color: #151515; margin-top: 10px; }
-.note { font-size: 14px; color: #6f6f73; margin-top: 16px; max-width: 320px; line-height: 1.5; }
 .go { padding-top: 30vh; font-size: 17px; }
 .go a { color: #151515; }
 [hidden] { display: none !important; }
@@ -66,24 +63,18 @@ h1 { font-size: 26px; font-weight: 600; line-height: 1.25; margin: 22px 0 0; max
   </svg>
   <div class="icon"><img src="/assets/ikon.svg" alt=""></div>
   <p class="logo">Uslu</p>
-  <h1>Uslu'yu indirmek için bağlantıyı tarayıcıda açın.</h1>
+  <h1>Uygulama içi tarayıcı App Store'u açmazsa aşağıdaki adımları izleyin.</h1>
   <ol class="steps">
     <li><b>1</b><span>Sağ üstteki <span class="dots">•••</span> menüsüne dokunun.</span></li>
     <li><b>2</b><span>"Tarayıcıda aç" seçeneğini seçin.</span></li>
     <li><b>3</b><span>App Store açılınca Uslu'yu ücretsiz indirin.</span></li>
   </ol>
-  <a class="btn" id="safari" href="x-safari-https://usluapp.co/indir">Safari'de aç</a>
-  <a class="btn light" href="https://apps.apple.com/tr/app/id6826392423">App Store'da aç</a>
-  <p class="note">Uygulama içi tarayıcı App Store'u açmazsa yukarıdaki adımları izleyin.</p>
 </main>
 <p class="go" id="normal">App Store açılıyor… Açılmazsa <a href="https://apps.apple.com/tr/app/id6826392423">buraya dokunun</a>.</p>
 <script>
 if (window.USLU_IN_APP) {
   document.getElementById('inapp').hidden = false;
   document.getElementById('normal').hidden = true;
-  // keep the invite code when the link moves to Safari
-  var q = location.search || '';
-  document.getElementById('safari').href = 'x-safari-https://usluapp.co/indir' + q;
 }
 </script>
 </body>
