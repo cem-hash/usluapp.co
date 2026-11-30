@@ -2,17 +2,48 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Uslu'yu indir</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://apps.apple.com/tr/app/id6826392423">
 <link rel="icon" href="/assets/ikon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Pacifico; src: url(/assets/fonts/Pacifico-Regular.ttf); font-display: swap; }
+@font-face { font-family: Geist; src: url(/assets/fonts/Geist-Medium.ttf); font-weight: 500; font-display: swap; }
+@font-face { font-family: Geist; src: url(/assets/fonts/Geist-SemiBold.ttf); font-weight: 600; font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #151515; font-family: Geist, -apple-system, system-ui, sans-serif; }
+.wrap { min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 24px 24px 40px; text-align: center; }
+.arrow { align-self: flex-end; width: 110px; height: 150px; margin: -6px -4px 0 0; animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -8px); } }
+.icon { width: 112px; height: 112px; border-radius: 26px; background: #FFE3A2; display: flex; align-items: center; justify-content: center; margin-top: 4px; }
+.icon img { width: 86px; height: 86px; }
+.logo { font-family: Pacifico, cursive; font-size: 40px; margin: 14px 0 0; }
+h1 { font-size: 26px; font-weight: 600; line-height: 1.25; margin: 22px 0 0; max-width: 340px; }
+.steps { margin: 22px 0 0; padding: 0; list-style: none; max-width: 340px; text-align: left; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.45; margin-bottom: 14px; }
+.steps b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #151515; color: #FFE3A2; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+.dots { display: inline-block; background: #F5F5F5; border-radius: 8px; padding: 0 8px; font-weight: 600; letter-spacing: 2px; }
+.btn { display: block; width: 100%; max-width: 340px; margin-top: 18px; padding: 17px; border-radius: 999px; background: #151515; color: #fff; text-decoration: none; font-size: 17px; font-weight: 600; }
+.btn.light { background: #F5F5F5; color: #151515; margin-top: 10px; }
+.note { font-size: 14px; color: #6f6f73; margin-top: 16px; max-width: 320px; line-height: 1.5; }
+.go { padding-top: 30vh; font-size: 17px; }
+.go a { color: #151515; }
+[hidden] { display: none !important; }
+</style>
 <script>
-// usluapp.co/indir?d=PASA7K is a friend's invite link from Uslu: the click is counted for that invite code
-// (an anonymous "invite_click" with a random id, nothing about the visitor), then the App Store opens.
+// usluapp.co/indir opens Uslu on the App Store. In TikTok, Instagram and Facebook the in-app browser blocks the App
+// Store and the page stays blank, so there it shows how to open the link in Safari instead of redirecting.
+// ?d=PASA7K is a friend's invite link from Uslu: the click is counted for that invite code (an anonymous
+// "invite_click" with a random id, nothing about the visitor).
 (function () {
   var store = 'https://apps.apple.com/tr/app/id6826392423';
-  var go = function () { location.replace(store); };
+  var ua = navigator.userAgent || '';
+  // ?inapp=1 shows the in-app page in any browser, for checking it
+  var inApp = /musical_ly|BytedanceWebview|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Twitter|LinkedInApp|Pinterest/i.test(ua)
+    || /[?&]inapp=1/.test(location.search);
+  window.USLU_IN_APP = inApp;
+  var go = function () { if (!inApp) location.replace(store); };
   var code = (new URLSearchParams(location.search).get('d') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
   if (!code || !window.fetch) return go();
   var id = (crypto.randomUUID && crypto.randomUUID()) || 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); });
@@ -20,7 +51,7 @@
   fetch('https://golwjhezedbrcxwxwsqq.supabase.co/rest/v1/events', {
     method: 'POST', keepalive: true,
     headers: { 'Content-Type': 'application/json', 'apikey': key, 'Prefer': 'return=minimal' },
-    body: JSON.stringify({ install_id: id, name: 'invite_click', props: { code: code, ios: /iPhone|iPad/.test(navigator.userAgent) ? 'yes' : 'no' } })
+    body: JSON.stringify({ install_id: id, name: 'invite_click', props: { code: code, ios: /iPhone|iPad/.test(ua) ? 'yes' : 'no', in_app: inApp ? 'yes' : 'no' } })
   }).catch(function () {}).then(go);
   setTimeout(go, 1200);
 })();
@@ -28,6 +59,32 @@
 <noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/tr/app/id6826392423"></noscript>
 </head>
 <body>
-<p>App Store açılıyor… Açılmazsa <a href="https://apps.apple.com/tr/app/id6826392423">buraya dokun</a>.</p>
+<main class="wrap" id="inapp" hidden>
+  <svg class="arrow" viewBox="0 0 110 150" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M18 140 C 40 90, 60 55, 92 14"/>
+    <path d="M58 16 L 94 12 L 92 48"/>
+  </svg>
+  <div class="icon"><img src="/assets/ikon.svg" alt=""></div>
+  <p class="logo">Uslu</p>
+  <h1>Uslu'yu indirmek için bağlantıyı tarayıcıda açın.</h1>
+  <ol class="steps">
+    <li><b>1</b><span>Sağ üstteki <span class="dots">•••</span> menüsüne dokunun.</span></li>
+    <li><b>2</b><span>"Tarayıcıda aç" seçeneğini seçin.</span></li>
+    <li><b>3</b><span>App Store açılınca Uslu'yu ücretsiz indirin.</span></li>
+  </ol>
+  <a class="btn" id="safari" href="x-safari-https://usluapp.co/indir">Safari'de aç</a>
+  <a class="btn light" href="https://apps.apple.com/tr/app/id6826392423">App Store'da aç</a>
+  <p class="note">Uygulama içi tarayıcı App Store'u açmazsa yukarıdaki adımları izleyin.</p>
+</main>
+<p class="go" id="normal">App Store açılıyor… Açılmazsa <a href="https://apps.apple.com/tr/app/id6826392423">buraya dokunun</a>.</p>
+<script>
+if (window.USLU_IN_APP) {
+  document.getElementById('inapp').hidden = false;
+  document.getElementById('normal').hidden = true;
+  // keep the invite code when the link moves to Safari
+  var q = location.search || '';
+  document.getElementById('safari').href = 'x-safari-https://usluapp.co/indir' + q;
+}
+</script>
 </body>
 </html>
